@@ -50,7 +50,7 @@ export const CreateBlog = () => {
             className="rounded bg-black px-4 py-2 text-white disabled:opacity-60 cursor-pointer"
             ></button>
             {done ? <div>
-            <Blog title = {blog.title} content = {blog.content}/>
+            <Blog title = {title} content = {content}/>
         </div> : null}
         </div>
     )
