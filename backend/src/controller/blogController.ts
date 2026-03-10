@@ -37,7 +37,7 @@ export const BlogById = async ( req : Request, res : Response) => {
 
 export const CreateBlog = async (req : cusReq , res : Response) => {
     const {data,success,error} = BlogSchema.safeParse(req.body);
-    if(!data){
+    if(!success){
         return res.status(400).json({message : error.message});
     }
     const {title , content} = data;
