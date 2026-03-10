@@ -8,6 +8,26 @@ import { Blog } from "../comp/blog"
 export const CreateBlog = () => {
     const [title,setTitel] = useState("");
     const [content,setContent] = useState("");
+    const [done,setDone] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
+    async function handleClick() {
+        const token = localStorage.token;
+        try {
+          const response = await apiClient.post("/create", {
+            Headers : {
+                token : `Beare ${token}`
+            }
+        })
+        setDone(true);
+        } catch {
+          setErrorMessage("failed");
+        } finally {
+          setIsLoading(false);
+        }
+      }
+
+
     return (
         <div className="mx-auto max-w-md space-y-4">   
             <h1 className="text-2xl font-semibold">SignUp</h1>
@@ -29,6 +49,9 @@ export const CreateBlog = () => {
             onClick={handleClick}
             className="rounded bg-black px-4 py-2 text-white disabled:opacity-60 cursor-pointer"
             ></button>
+            {done ? <div>
+            <Blog title = {blog.title} content = {blog.content}/>
+        </div> : null}
         </div>
     )
 } 
